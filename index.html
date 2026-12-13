@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Justin Homeward | Media Design Specialist &amp; Scholars ePortfolio</title>
+
+  <!-- Google Fonts: Inter (body), Syne (editorial display), JetBrains Mono (tracklists & metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Design Tokens -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Syne', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#07070B',
+            surface: '#101018',
+            surfaceLight: '#171723',
+            terpRed: '#E21833',
+            terpGold: '#FFD200',
+            neonPink: '#FF2E93',
+            neonViolet: '#8B5CF6',
+            neonCyan: '#22D3EE',
+          },
+          boxShadow: {
+            glowPink: '0 0 40px -10px rgba(255, 46, 147, 0.45)',
+            glowViolet: '0 0 40px -10px rgba(139, 92, 246, 0.45)',
+            glowRed: '0 0 32px -10px rgba(226, 24, 51, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth editorial reveal animation when switching views */
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-reveal {
+      animation: pageReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Subtle custom scrollbar for modals & tracklists */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 46, 147, 0.6);
+    }
+
+    /* Clean print styling for the Resume Modal */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #resumePrintable, #resumePrintable * {
+        visibility: visible;
+      }
+      #resumePrintable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        color: #111827 !important;
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 font-sans antialiased selection:bg-neonPink selection:text-white overflow-x-hidden transition-colors duration-300">
+
+  <!-- Ambient Background Orbs -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -left-32 w-96 h-96 rounded-full bg-neonViolet/20 dark:bg-neonViolet/15 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-neonPink/15 dark:bg-neonPink/15 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-terpRed/10 dark:bg-terpRed/10 blur-3xl"></div>
+  </div>
+
+  <!-- =========================================================
+       STICKY NAVIGATION BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-obsidian/85 border-b border-slate-200/80 dark:border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+
+        <!-- Brand Wordmark -->
+        <button type="button" onclick="switchPage('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neonPink via-neonViolet to-terpRed flex items-center justify-center text-white font-display font-extrabold text-lg shadow-glowPink group-hover:scale-105 transition-transform">
+            JH
+          </div>
+          <div>
+            <p class="font-display font-bold text-base sm:text-lg tracking-tight leading-none" data-bind="name">Justin Homeward</p>
+            <p class="text-[11px] sm:text-xs font-mono text-neonPink dark:text-pink-300 mt-0.5 font-medium">Media Design Specialist &bull; Creative Director</p>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 bg-slate-100/90 dark:bg-white/5 p-1.5 rounded-2xl border border-slate-200 dark:border-white/10" aria-label="Primary Navigation">
+          <button type="button" onclick="switchPage('home')" data-nav="home" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
+            Home
+          </button>
+          <button type="button" onclick="switchPage('reflection')" data-nav="reflection" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
+            Campus Reflection
+          </button>
+          <button type="button" onclick="switchPage('second')" data-nav="second" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
+            Portfolio &amp; Resume
+          </button>
+          <button type="button" onclick="switchPage('studio')" data-nav="studio" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
+            Design Studio
+          </button>
+        </nav>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Theme Toggle -->
+          <button type="button" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Light or Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 transition-colors">
+            <svg class="w-5 h-5 text-terpGold hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+            </svg>
+            <svg class="w-5 h-5 text-slate-700 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200 dark:border-white/10 space-y-2">
+        <button type="button" onclick="switchPage('home'); toggleMobileMenu(false);" data-nav-mobile="home" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all">
+          Home &mdash; Executive Profile &amp; Vision
+        </button>
+        <button type="button" onclick="switchPage('reflection'); toggleMobileMenu(false);" data-nav-mobile="reflection" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all">
+          Campus Reflection &mdash; Media &amp; Life at UMD
+        </button>
+        <button type="button" onclick="switchPage('second'); toggleMobileMenu(false);" data-nav-mobile="second" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all">
+          Portfolio &amp; Executive Resume
+        </button>
+        <button type="button" onclick="switchPage('studio'); toggleMobileMenu(false);" data-nav-mobile="studio" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all">
+          Design Studio &amp; Mixtapes
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER
+       ========================================================= -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- =======================================================
+         PAGE 1: HOME PAGE
+         ======================================================= -->
+    <section id="page-home" class="page-section space-y-12 sm:space-y-16">
+
+      <!-- HERO SECTION -->
+      <div class="relative rounded-3xl p-6 sm:p-10 lg:p-12 bg-white dark:bg-surface/90 border border-slate-200 dark:border-white/10 shadow-xl dark:shadow-2xl overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-terpRed via-neonPink to-neonViolet"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Left Column: Identity & Prestigious Titles -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neonPink/10 dark:bg-neonPink/15 border border-neonPink/30 text-neonPink text-xs font-mono font-semibold uppercase tracking-wider">
+                <span class="w-2 h-2 rounded-full bg-neonPink animate-pulse"></span>
+                Media Design Specialist
+              </div>
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neonViolet/10 dark:bg-neonViolet/20 border border-neonViolet/30 text-neonViolet dark:text-purple-300 text-xs font-mono font-semibold uppercase tracking-wider">
+                Creative Director &bull; Visual Culture Architect
+              </div>
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terpRed/10 dark:bg-terpRed/20 border border-terpRed/30 text-terpRed dark:text-rose-300 text-xs font-mono font-semibold uppercase tracking-wider">
+                College Park Scholars &bull; MSS
+              </div>
+              <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-terpGold text-xs font-mono font-semibold uppercase tracking-wider">
+                Maryland Promise Scholar
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.05]">
+                <span data-bind="name">Justin Homeward</span>
+              </h1>
+              <p class="text-xs sm:text-sm font-mono uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-neonPink via-neonViolet to-terpRed font-bold">
+                Media Design Specialist &bull; Soundtrack Architect &bull; Brand Strategist &bull; Accounting Scholar
+              </p>
+              <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+                Media Design Specialist, Creative Director &amp; Accounting Scholar at the <span class="text-slate-900 dark:text-white font-semibold">University of Maryland</span> &mdash; uniting financial precision with high-concept visual storytelling from Trinidad &amp; Tobago to College Park.
+              </p>
+            </div>
+
+            <!-- Academic Identity Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+              <!-- Major Card with Embedded College Link -->
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10">
+                <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Major &amp; Academic College</p>
+                <p class="mt-1 font-semibold text-base">
+                  <span data-bind="major">Accounting</span>
+                </p>
+                <a data-bind-href="collegeUrl" href="https://www.rhsmith.umd.edu/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-neonPink hover:underline mt-0.5">
+                  <span data-bind="collegeName">Robert H. Smith School of Business</span>
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Scholars Program Card -->
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10">
+                <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Scholars Distinctions</p>
+                <p class="mt-1 font-semibold text-base">Media, Self, and Society</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">CPMS100-0101 &bull; Maryland Promise Scholar</p>
+              </div>
+
+              <!-- University Email Card -->
+              <div class="sm:col-span-2 p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">University Email Address</p>
+                  <a data-bind-mailto="email" href="mailto:jhomewar@terpmail.umd.edu" class="mt-0.5 inline-block font-mono text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:text-neonPink transition-colors">
+                    <span data-bind="email">jhomewar@terpmail.umd.edu</span>
+                  </a>
+                </div>
+                <button type="button" onclick="copyEmail()" class="px-3.5 py-2 rounded-xl bg-slate-200/80 dark:bg-white/10 hover:bg-neonPink hover:text-white text-xs font-semibold transition-all flex items-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  Copy Email
+                </button>
+              </div>
+            </div>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="button" onclick="switchPage('reflection')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-terpRed to-neonPink text-white font-semibold text-sm shadow-glowPink hover:opacity-95 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                Explore Campus Reflection
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+              <button type="button" onclick="switchPage('studio')" class="px-6 py-3.5 rounded-2xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 border border-slate-200 dark:border-white/15 font-semibold text-sm transition-all">
+                Enter Design Studio
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Clean Portrait Image Frame -->
+          <div class="lg:col-span-5">
+            <div onclick="openPhotoLightbox('portraitImg', 'Justin Homeward — Media Design Specialist', 'Maryland Promise Scholars Program • University of Maryland')" class="relative group rounded-3xl overflow-hidden border border-slate-200 dark:border-white/15 bg-slate-900 shadow-2xl aspect-[4/5] cursor-zoom-in">
+              <img
+                id="portraitImg"
+                src="./maryland-promise.jpg"
+                alt="Justin Homeward portrait at the University of Maryland"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-0 inset-x-0 p-5 text-white">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-display font-bold text-lg leading-tight" data-bind="name">Justin Homeward</p>
+                    <p class="text-xs font-mono text-pink-300 mt-0.5">Media Design Specialist &bull; Creative Director</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-md text-[10px] font-mono uppercase tracking-wider border border-white/20">
+                    UMD Terps
+                  </span>
+                </div>
+                <p id="portraitCitation" class="mt-3 pt-2.5 border-t border-white/15 text-[10px] font-mono text-slate-300">
+                  Personal campus portrait &mdash; Maryland Promise Scholars Program, University of Maryland.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATEMENT OF PURPOSE (~240 Words, Dated, Embedded College Link) -->
+      <div class="rounded-3xl p-6 sm:p-10 bg-white dark:bg-surface/90 border border-slate-200 dark:border-white/10 shadow-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-200 dark:border-white/10">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-neonPink font-semibold">Statement of Purpose</p>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl mt-1">From Trinidad &amp; Tobago to College Park</h2>
+          </div>
+          <div class="flex items-center gap-2.5 text-xs font-mono">
+            <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">
+              Dated: <strong class="text-slate-900 dark:text-white" data-bind="statementDate">December 13, 2026</strong>
+            </span>
+            <span id="wordCountBadge" class="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-semibold">
+              ~240 words
+            </span>
+          </div>
+        </div>
+
+        <div id="statementBody" class="mt-6 space-y-5 text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+          <p>
+            Born and raised in Trinidad and Tobago, I dreamed of attending college from the age of seven. Immigrating to the United States at fourteen meant navigating a new culture, financial hardship, and an unfamiliar school system on my own. Those experiences shaped who I am today: analytical, disciplined, and resilient. Through AP and dual-enrollment coursework, National Honor Society community service, varsity athletics, and independent creative projects as a Media Design Specialist and soundtrack curator, I learned that success is built through late nights, teamwork, and self-control.
+          </p>
+          <p>
+            At the University of Maryland, I am pursuing a degree in
+            <a data-bind-href="collegeUrl" href="https://www.rhsmith.umd.edu/" target="_blank" rel="noopener noreferrer" class="font-semibold text-neonPink underline decoration-neonPink/50 underline-offset-4 hover:decoration-neonPink transition-colors">
+              <span data-bind="major">Accounting</span>
+            </a>
+            within the <span data-bind="collegeName">Robert H. Smith School of Business</span>. Accounting aligns with my goal-oriented mindset and attention to detail, while giving me a strong foundation in financial analysis and leadership. Alongside my business studies, I am proud to be part of the College Park Scholars program in Media, Self, and Society as well as the Maryland Promise Scholars Program. Having seen firsthand both the creative power of digital art and music&mdash;and how selectively edited online videos can distort real-life narratives&mdash;I want to study how media shapes identity, perception, and community.
+          </p>
+          <p>
+            During my time at UMD and in Scholars, I hope to connect with peers from diverse backgrounds, sharpen my critical thinking and communication skills through CPMS100, and bridge my analytical drive in business with my passion for visual storytelling. Ultimately, I want my university experience to empower me to lead with integrity, uplift others, and create meaningful impact inside and outside the classroom.
+          </p>
+        </div>
+      </div>
+
+      <!-- BACKGROUND, SERVICE & ATHLETICS HIGHLIGHTS -->
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-terpRed font-semibold">My Background &amp; Milestones</p>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl mt-1">Resilience, Discipline &amp; Community</h2>
+          </div>
+          <button type="button" onclick="switchPage('second')" class="text-sm font-semibold text-neonPink hover:underline inline-flex items-center gap-1">
+            View full leadership &amp; resume
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-3xl p-5 bg-white dark:bg-surface/90 border border-slate-200 dark:border-white/10 shadow-md">
+            <p class="text-[11px] font-mono uppercase tracking-wider text-terpRed font-semibold">Global Roots</p>
+            <p class="font-display font-bold text-xl mt-2">Trinidad &amp; Tobago &rarr; USA</p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Immigrated at age 14 in 2022, adapting independently to a new education system and culture through perseverance.
+            </p>
+          </div>
+
+          <div class="rounded-3xl p-5 bg-white dark:bg-surface/90 border border-slate-200 dark:border-white/10 shadow-md">
+            <p class="text-[11px] font-mono uppercase tracking-wider text-neonViolet font-semibold">Academic Rigor</p>
+            <p class="font-display font-bold text-xl mt-2">3.8 UW / 4.3 W GPA</p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Excelled in AP World History and Dual Enrollment English 101/102 &amp; Communications 101 with self-taught discipline.
+            </p>
+          </div>
+
+          <div class="rounded-3xl p-5 bg-white dark:bg-surface/90 border border-slate-200 dark:border-white/10 shadow-md">
+            <p class="text-[11px] font-mono uppercase tracking-wider text-neonPink font-semibold">Campus Community</p>
+            <p class="font-display font-bold text-xl mt-2">Maryland Promise &amp; NHS</p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Member of the Maryland Promise Scholars Program and former NHS advocate for inclusive school blood drives.
+            </p>
+          </div>
+
+          <div class="rounded-3xl p-5 bg-white dark:bg-surface/90 border border-slate-200 dark:border-white/10 shadow-md">
+            <p class="text-[11px] font-mono uppercase tracking-wider text-amber-500 dark:text-terpGold font-semibold">Varsity Athletics</p>
+            <p class="font-display font-bold text-xl mt-2">2&times; Team MVP Honors</p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Named Lacrosse &ldquo;Defenseman of the Year&rdquo; (9th) and Soccer &ldquo;Goalkeeper of the Year&rdquo; (10th &amp; 11th).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURED CREATIVE PREVIEW STRIP -->
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-neonViolet font-semibold">Featured Creative Direction</p>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl mt-1">Concept Posters &amp; Curated Soundtracks</h2>
+          </div>
+          <button type="button" onclick="switchPage('studio')" class="text-sm font-semibold text-neonPink hover:underline inline-flex items-center gap-1">
+            View all 5 projects &amp; tracklists
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <button type="button" onclick="openProjectModal('until-dawn')" class="group text-left rounded-3xl p-5 bg-gradient-to-br from-[#0B102E] via-[#1C1242] to-[#080915] border border-indigo-400/25 text-white hover:-translate-y-1 transition-all shadow-lg hover:shadow-glowViolet">
+            <div class="flex items-center justify-between text-[11px] font-mono text-indigo-300 mb-4">
+              <span>PS5 CONCEPT</span>
+              <span>40 TRACKS</span>
+            </div>
+            <p class="font-display font-extrabold text-2xl tracking-tight bg-gradient-to-r from-indigo-300 via-purple-300 to-fuchsia-400 bg-clip-text text-transparent">
+              UNTIL DAWN II
+            </p>
+            <p class="text-xs font-mono text-purple-200/80 mt-1">A Mixtape for the Good Times</p>
+            <p class="text-sm text-slate-300 mt-4 line-clamp-2">
+              Moonlit cyber-horror atmosphere fused with 2010s dance-pop, electro-house, and hip-hop anthems.
+            </p>
+            <div class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-fuchsia-300 group-hover:gap-2.5 transition-all">
+              Inspect Tracklist <span>&rarr;</span>
+            </div>
+          </button>
+
+          <button type="button" onclick="openProjectModal('gta-vi')" class="group text-left rounded-3xl p-5 bg-gradient-to-br from-[#3B0A3F] via-[#831843] to-[#1A092B] border border-pink-400/30 text-white hover:-translate-y-1 transition-all shadow-lg hover:shadow-glowPink">
+            <div class="flex items-center justify-between text-[11px] font-mono text-pink-200 mb-4">
+              <span>VICE SUNSET</span>
+              <span>49 TRACKS</span>
+            </div>
+            <p class="font-display font-extrabold text-2xl tracking-tight bg-gradient-to-r from-amber-300 via-pink-400 to-purple-300 bg-clip-text text-transparent">
+              GTA VI MIXTAPE
+            </p>
+            <p class="text-xs font-mono text-pink-200/80 mt-1">Good Vibes &bull; Big Dreams &bull; Forever</p>
+            <p class="text-sm text-slate-200 mt-4 line-clamp-2">
+              License-plate hero typography over a crimson skyline, blending club classics and festival EDM.
+            </p>
+            <div class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 group-hover:gap-2.5 transition-all">
+              Inspect Tracklist <span>&rarr;</span>
+            </div>
+          </button>
+
+          <button type="button" onclick="openProjectModal('music-archive')" class="group text-left rounded-3xl p-5 bg-gradient-to-br from-[#140A1E] via-[#0B0B12] to-[#1F0B29] border border-neonPink/30 text-white hover:-translate-y-1 transition-all shadow-lg hover:shadow-glowPink">
+            <div class="flex items-center justify-between text-[11px] font-mono text-neonPink mb-4">
+              <span>@BEASSTT139</span>
+              <span>36 TRACKS</span>
+            </div>
+            <p class="font-display font-extrabold text-2xl tracking-tight text-white">
+              FULL <span class="text-neonPink">ARCHIVE</span>
+            </p>
+            <p class="text-xs font-mono text-slate-400 mt-1">October 27, 2026 &bull; Editorial Grid</p>
+            <p class="text-sm text-slate-300 mt-4 line-clamp-2">
+              High-contrast editorial tracklist poster categorizing daily rotation, icons, and throwback cuts.
+            </p>
+            <div class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-neonPink group-hover:gap-2.5 transition-all">
+              Inspect Tracklist <span>&rarr;</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- OFFICIAL AFFILIATION LOGOS WITH EMBEDDED LINKS -->
+      <div class="rounded-3xl p-6 sm:p-8 bg-white dark:bg-surface/90 border border-slate-200 dark:border-white/10 shadow-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-terpRed font-semibold">Institutional Affiliations</p>
+            <h2 class="font-display font-bold text-xl sm:text-2xl mt-0.5">Official University &amp; Scholars Links</h2>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Click any official emblem below to visit its homepage</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- 1. University of Maryland -->
+          <a href="https://umd.edu/" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-white/5 hover:bg-terpRed/10 dark:hover:bg-terpRed/15 border border-slate-200 dark:border-white/10 hover:border-terpRed/40 transition-all">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-terpRed flex items-center justify-center shadow-glowRed group-hover:scale-105 transition-transform">
+              <svg class="w-9 h-9 text-white" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="28" stroke="#FFD200" stroke-width="3" />
+                <path d="M16 44V20h6l10 14 10-14h6v24h-6V30l-10 13-10-13v14h-6z" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="font-display font-bold text-sm sm:text-base leading-tight group-hover:text-terpRed transition-colors">University of Maryland</p>
+              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-1">umd.edu &nearr;</p>
+            </div>
+          </a>
+
+          <!-- 2. College Park Scholars -->
+          <a href="https://scholars.umd.edu/" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-white/5 hover:bg-terpGold/10 dark:hover:bg-terpGold/10 border border-slate-200 dark:border-white/10 hover:border-terpGold/50 transition-all">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-slate-900 dark:bg-black border border-terpGold/40 flex items-center justify-center group-hover:scale-105 transition-transform">
+              <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none">
+                <path d="M32 8L54 18V33C54 45.5 44.5 54 32 58C19.5 54 10 45.5 10 33V18L32 8Z" fill="#E21833" stroke="#FFD200" stroke-width="2.5" />
+                <text x="32" y="38" text-anchor="middle" fill="#FFFFFF" font-family="Syne, sans-serif" font-weight="800" font-size="16">CPS</text>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="font-display font-bold text-sm sm:text-base leading-tight group-hover:text-amber-500 dark:group-hover:text-terpGold transition-colors">College Park Scholars</p>
+              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-1">scholars.umd.edu &nearr;</p>
+            </div>
+          </a>
+
+          <!-- 3. Media, Self, and Society -->
+          <a href="https://scholars.umd.edu/programs/media-self-and-society" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-white/5 hover:bg-neonViolet/10 dark:hover:bg-neonViolet/15 border border-slate-200 dark:border-white/10 hover:border-neonViolet/40 transition-all">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-neonViolet to-neonPink flex items-center justify-center shadow-glowViolet group-hover:scale-105 transition-transform">
+              <svg class="w-9 h-9 text-white" viewBox="0 0 64 64" fill="none">
+                <rect x="10" y="14" width="44" height="36" rx="8" stroke="currentColor" stroke-width="3" />
+                <polygon points="27,24 43,32 27,40" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="font-display font-bold text-sm sm:text-base leading-tight group-hover:text-neonViolet transition-colors">Media, Self, and Society</p>
+              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-1">scholars.umd.edu/programs/mss &nearr;</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         PAGE 2: CAMPUS LIFE & END-OF-SEMESTER REFLECTION
+         ======================================================= -->
+    <section id="page-reflection" class="page-section hidden space-y-12">
+
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-6">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-neonPink font-semibold">Media Design Specialist &amp; Creative Director &bull; Campus Chronicles</p>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Life as a College Student &amp; Media Scholar</h1>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+            Visual moments from Tawes Hall&rsquo;s broadcast studio and the Maryland Promise Scholars Program, paired with my end-of-semester reflection on college life in 2025.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-mono shrink-0">
+          <span class="px-3 py-1.5 rounded-xl bg-terpRed/10 border border-terpRed/25 text-terpRed dark:text-rose-300 font-semibold">
+            Media, Self, and Society
+          </span>
+          <span id="reflectionWordBadge" class="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-semibold">
+            500+ words
+          </span>
+        </div>
+      </div>
+
+      <!-- CAMPUS LIFE PHOTOS & DETAILED CAPTIONS -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-neonViolet font-semibold">Visual Documentary</p>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl mt-1">Two Moments Defining My Semester at UMD</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+
+          <!-- PHOTO 1: Tawes Hall Media Broadcast Room -->
+          <figure class="rounded-3xl overflow-hidden bg-white dark:bg-surface/90 border border-slate-200 dark:border-white/10 shadow-xl flex flex-col">
+            <div onclick="openPhotoLightbox('photoTawes', 'Behind the Anchor Desk — Tawes Hall Broadcast Studio', 'Tawes Hall Media Broadcast Room, UMD • Fall 2025')" class="group relative bg-slate-900 aspect-[4/3] overflow-hidden cursor-zoom-in">
+              <img
+                id="photoTawes"
+                src="./tawes-broadcast.jpg"
+                alt="Justin Homeward sitting at the anchor desk in the Tawes Hall Media Broadcast Room"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none"></div>
+            </div>
+
+            <figcaption class="p-6 sm:p-7 space-y-4 flex-1 flex flex-col justify-between">
+              <div class="space-y-3.5">
+                <div>
+                  <p class="text-[11px] font-mono uppercase tracking-widest text-neonPink font-semibold">Tawes Hall Broadcast Studio &bull; Fall 2025</p>
+                  <h3 class="font-display font-bold text-xl sm:text-2xl mt-1">Behind the Anchor Desk</h3>
+                </div>
+
+                <div class="flex flex-wrap gap-x-5 gap-y-1.5 py-2.5 border-y border-slate-200/80 dark:border-white/10 text-xs text-slate-600 dark:text-slate-400">
+                  <span><strong class="text-slate-900 dark:text-slate-200 font-semibold">Date:</strong> Fall 2025</span>
+                  <span><strong class="text-slate-900 dark:text-slate-200 font-semibold">Location:</strong> Tawes Hall Media Broadcast Room, UMD</span>
+                  <span><strong class="text-slate-900 dark:text-slate-200 font-semibold">Featured:</strong> Justin Homeward</span>
+                </div>
+
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  I included this photograph from the Tawes Hall media broadcast room because it captures the moment media theory became hands-on reality. Sitting behind the illuminated broadcast desk with my tablet ready, I felt genuinely connected to the Media, Self, and Society community. As a Media Design Specialist who builds poster art and curated soundtracks outside of class, stepping into a real production space reminded me that college is where curiosity meets professional tools&mdash;and where I can unite my Accounting discipline with creative storytelling.
+                </p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- PHOTO 2: Maryland Promise Scholars Program -->
+          <figure class="rounded-3xl overflow-hidden bg-white dark:bg-surface/90 border border-slate-200 dark:border-white/10 shadow-xl flex flex-col">
+            <div onclick="openPhotoLightbox('photoPromise', 'Pride & Belonging — Maryland Promise Scholars', 'University of Maryland — Maryland Promise Scholars Program • Fall 2025')" class="group relative bg-slate-900 aspect-[4/3] overflow-hidden cursor-zoom-in">
+              <img
+                id="photoPromise"
+                src="./maryland-promise.jpg"
+                alt="Justin Homeward in his LA varsity jacket at a Maryland Promise Scholars Program gathering"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none"></div>
+            </div>
+
+            <figcaption class="p-6 sm:p-7 space-y-4 flex-1 flex flex-col justify-between">
+              <div class="space-y-3.5">
+                <div>
+                  <p class="text-[11px] font-mono uppercase tracking-widest text-amber-500 dark:text-terpGold font-semibold">Maryland Promise Scholars &bull; Fall 2025</p>
+                  <h3 class="font-display font-bold text-xl sm:text-2xl mt-1">Pride &amp; Belonging at Maryland</h3>
+                </div>
+
+                <div class="flex flex-wrap gap-x-5 gap-y-1.5 py-2.5 border-y border-slate-200/80 dark:border-white/10 text-xs text-slate-600 dark:text-slate-400">
+                  <span><strong class="text-slate-900 dark:text-slate-200 font-semibold">Date:</strong> Fall 2025</span>
+                  <span><strong class="text-slate-900 dark:text-slate-200 font-semibold">Location:</strong> University of Maryland (Maryland Promise Scholars Program)</span>
+                  <span><strong class="text-slate-900 dark:text-slate-200 font-semibold">Featured:</strong> Justin Homeward</span>
+                </div>
+
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Taken during a Maryland Promise Scholars Program gathering, this photograph represents everything it took to arrive in College Park. Growing up in Trinidad and Tobago and immigrating to the United States at fourteen under tight financial circumstances, college felt like a distant dream for years. Standing on campus in my varsity jacket captures my gratitude and confidence&mdash;knowing that through Maryland Promise, I am surrounded by mentors and fellow scholars who believe in my potential and invest in my future.
+                </p>
+              </div>
+            </figcaption>
+          </figure>
+
+        </div>
+      </div>
+
+      <!-- 500-WORD END-OF-SEMESTER REFLECTION ESSAY -->
+      <article class="rounded-3xl p-6 sm:p-10 bg-white dark:bg-surface/90 border border-slate-200 dark:border-white/10 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-200 dark:border-white/10">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-terpRed font-semibold">End-of-Semester Reflection</p>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl mt-1">Expectations, Resilience &amp; Finding My Voice in 2025</h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-mono">
+            <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">
+              By Justin Homeward
+            </span>
+            <span id="reflectionWordCountInline" class="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-semibold">
+              ~535 words
+            </span>
+          </div>
+        </div>
+
+        <div id="reflectionEssayBody" class="mt-7 space-y-5 text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+          <p>
+            Stepping onto the University of Maryland campus as a college student in 2025 felt like the realization of a dream I had carried since I was seven years old in Trinidad and Tobago. Before arriving in College Park, my expectations of college were shaped mostly by academic ambition: I pictured quiet lecture halls, rigorous Accounting problem sets, and late nights at the library similar to the ones that carried me through AP and dual-enrollment courses in high school. The reality of my first semester, however, proved to be far faster-paced, more demanding, and more transformative than I anticipated. Suddenly, every daily choice&mdash;how to budget my time, how to navigate a massive campus, how to balance coursework at the Robert H. Smith School of Business with personal well-being&mdash;rested entirely on my own shoulders. Independence was exciting, yet it quickly showed me that succeeding in college requires more than strong grades; it requires adaptability, emotional maturity, and community.
+          </p>
+          <p>
+            Throughout the semester, several real issues weighed heavily on my mind. Coming from a modest financial background where my family sacrificed deeply just to cover essentials, I often felt the pressure to make every single opportunity count and worried about keeping up financially and socially at a large public university. Beyond personal expectations, being a college student in 2025 also meant living inside an intense, nonstop digital culture&mdash;surrounded by algorithmic feeds, social comparison, polarized headlines, and rapidly evolving AI tools that sometimes made the future feel uncertain. To cope with these pressures, I relied on discipline and intentional community. Being part of the Maryland Promise Scholars Program reminded me that I was not walking this path alone and connected me with peers and mentors who shared my determination. Whenever stress built up, I leaned on structured weekly routines, stayed active using the habits I developed playing varsity soccer and lacrosse, and traded mindless scrolling for active creation&mdash;working as a Media Design Specialist, designing music posters, and curating playlists that kept my mind grounded and energized.
+          </p>
+          <p>
+            Most importantly, being in college&mdash;and specifically in College Park Scholars: Media, Self, and Society&mdash;gave this semester a deeper sense of purpose. On a huge campus, Scholars created a welcoming, tight-knit space where my analytical mindset as an Accounting student and my passion for visual design and music genuinely fit together. Visiting the Tawes Hall media broadcast room and sitting behind the studio desk brought our CPMS100 conversations to life in an unforgettable way. Having experienced firsthand in high school how a selectively edited online video can distort real-life truth, examining media literacy, digital identity, and representation in Scholars resonated deeply with me. It taught me not just to consume media, but to question how stories are framed and how they shape public perception and community.
+          </p>
+          <p>
+            As this semester winds down, being a UMD student and a Media Scholar has meant far more than earning college credits&mdash;it has meant discovering my voice and stepping confidently into my future. Between the support of the Maryland Promise Scholars Program and the critical lens of Media, Self, and Society, I have grown more resilient, self-aware, and connected. I am leaving this semester grateful for every challenge and ready to carry this momentum forward into the rest of my journey at Maryland.
+          </p>
+        </div>
+
+        <!-- Reflection Pillars -->
+        <div class="mt-8 pt-6 border-t border-slate-200 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+            <span class="text-neonPink font-semibold block">Expectations vs. Reality</span>
+            <span class="text-slate-500 dark:text-slate-400">Balancing Accounting rigor, independence &amp; campus life</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+            <span class="text-neonViolet font-semibold block">Concerns &amp; Coping</span>
+            <span class="text-slate-500 dark:text-slate-400">Financial pressure, 2025 media noise, Maryland Promise &amp; design</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+            <span class="text-terpRed font-semibold block">Meaning of Scholars</span>
+            <span class="text-slate-500 dark:text-slate-400">Tawes Hall broadcast studio, media literacy &amp; belonging</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+
+    <!-- =======================================================
+         PAGE 3: PORTFOLIO & EXECUTIVE RESUME
+         ======================================================= -->
+    <section id="page-second" class="page-section hidden space-y-12">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-6">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-terpRed font-semibold">Media Design Specialist &amp; Visual Architect &bull; Executive Dossier</p>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Portfolio, Resume &amp; Leadership</h1>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+            Media Design Specialist credentials, academic honors, and leadership highlights documenting my trajectory at the University of Maryland.
+          </p>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="openResumeModal()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-terpRed to-neonPink text-white font-semibold text-sm shadow-glowRed hover:opacity-95 transition-all">
+            Open Full Resume
+          </button>
+        </div>
+      </div>
+
+      <!-- EMBEDDED CLICKABLE RESUME GRAPHIC -->
+      <div class="rounded-3xl p-6 sm:p-8 bg-white dark:bg-surface/90 border border-slate-200 dark:border-white/10 shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5">
+            <button type="button" onclick="openResumeModal()" class="group relative w-full text-left rounded-2xl p-6 bg-gradient-to-br from-slate-900 via-[#151526] to-[#23102C] border border-white/15 text-white overflow-hidden shadow-2xl hover:scale-[1.01] transition-transform">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-neonPink/20 rounded-full blur-2xl"></div>
+              <div class="relative flex items-start justify-between">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neonPink to-neonViolet flex items-center justify-center shadow-glowPink">
+                  <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-mono text-pink-300 border border-white/10">
+                  CLICK TO OPEN
+                </span>
+              </div>
+              <div class="relative mt-6">
+                <p class="font-display font-bold text-2xl" data-bind="name">Justin Homeward</p>
+                <p class="text-xs font-mono text-pink-300 mt-1">MEDIA DESIGN SPECIALIST &bull; CREATIVE DIRECTOR</p>
+                <div class="mt-5 space-y-2 opacity-75">
+                  <div class="h-2 w-3/4 rounded-full bg-white/25"></div>
+                  <div class="h-2 w-full rounded-full bg-white/15"></div>
+                  <div class="h-2 w-5/6 rounded-full bg-white/15"></div>
+                </div>
+              </div>
+              <div class="relative mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-neonPink">
+                <span>Open Interactive / Printable Resume</span>
+                <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-wider text-neonPink font-semibold">Executive Curriculum Vitae</span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl mt-1">Academic, Analytical &amp; Creative Leadership</h2>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+                Select the credential card to view the complete executive resume or export a print-ready PDF.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                <p class="text-xs font-mono text-terpRed font-semibold">EDUCATION &amp; HONORS</p>
+                <p class="font-semibold mt-1">University of Maryland, College Park</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">B.S. in <span data-bind="major">Accounting</span> &bull; Scholars: MSS &amp; Maryland Promise</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                <p class="text-xs font-mono text-neonViolet font-semibold">SIGNATURE ROLES</p>
+                <p class="font-semibold mt-1">Media Design Specialist &amp; Creative Director</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Visual Branding, Soundtrack Architecture, Accounting &amp; NHS Leadership</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PORTFOLIO SHOWCASE -->
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-neonViolet font-semibold">Scholars &amp; Creative Showcase</p>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl mt-1">Selected Work &amp; Leadership Pillars</h2>
+          </div>
+          <span class="text-xs font-mono px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400">
+            College Park Scholars &bull; CPMS100
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="rounded-3xl p-6 bg-white dark:bg-surface/90 border border-slate-200 dark:border-white/10 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-semibold">PUBLISHED</span>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Digital Identity</span>
+              </div>
+              <h3 class="font-display font-bold text-xl">ePortfolio Architecture &amp; Statement of Purpose</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                Designed and engineered a personal digital portfolio chronicling my journey from Trinidad and Tobago to UMD, my Accounting studies, and my work as a Media Design Specialist.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span>CPMS100-0101</span>
+              <button type="button" onclick="switchPage('home')" class="text-neonPink font-semibold hover:underline">View Home Page &rarr;</button>
+            </div>
+          </article>
+
+          <article class="rounded-3xl p-6 bg-white dark:bg-surface/90 border border-slate-200 dark:border-white/10 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-lg bg-neonViolet/15 text-neonViolet text-xs font-mono font-semibold">CREATIVE DIRECTION</span>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Media Studio</span>
+              </div>
+              <h3 class="font-display font-bold text-xl">Visual Culture &amp; Soundtrack Curation Study</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                An ongoing creative exploration connecting CPMS100 themes of media identity with original poster art, luxury typography, and cross-genre playlist architecture across gaming and nightlife aesthetics.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span>Media Design Specialist</span>
+              <button type="button" onclick="switchPage('studio')" class="text-neonPink font-semibold hover:underline">Open Studio &rarr;</button>
+            </div>
+          </article>
+
+          <article class="rounded-3xl p-6 bg-white dark:bg-surface/90 border border-slate-200 dark:border-white/10 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-lg bg-neonPink/15 text-neonPink text-xs font-mono font-semibold">LEADERSHIP &amp; SERVICE</span>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Campus Impact</span>
+              </div>
+              <h3 class="font-display font-bold text-xl">Maryland Promise, NHS Service &amp; Digital Restraint</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                From advocating for inclusive blood drives in the National Honor Society and earning Defenseman &amp; Goalkeeper of the Year honors, to representing the Maryland Promise Scholars Program&mdash;these milestones define my leadership philosophy.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span>Beyond the Classroom</span>
+              <button type="button" onclick="openResumeModal()" class="text-neonPink font-semibold hover:underline">See Resume Details &rarr;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         PAGE 4: DESIGNS & MIXTAPES STUDIO
+         ======================================================= -->
+    <section id="page-studio" class="page-section hidden space-y-10">
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-slate-200 dark:border-white/10 pb-6">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-neonPink font-semibold">Media Design Specialist &amp; Creative Director &bull; @BEASSTT139</p>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Visual Branding &amp; Soundtrack Architecture</h1>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+            Original visual concepts and full curated tracklists designed by Justin Homeward. Click any concept poster to explore the complete searchable tracklist and creative direction notes.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="filterStudio('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all">All (5)</button>
+          <button type="button" onclick="filterStudio('gaming')" data-filter="gaming" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all">Gaming Concepts</button>
+          <button type="button" onclick="filterStudio('party')" data-filter="party" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all">Destination Vibes</button>
+          <button type="button" onclick="filterStudio('editorial')" data-filter="editorial" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all">Archives</button>
+        </div>
+      </div>
+
+      <!-- POSTER GALLERY GRID -->
+      <div id="studioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="mt-16 border-t border-slate-200 dark:border-white/10 bg-white/60 dark:bg-surface/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div class="text-center sm:text-left">
+        <p class="font-semibold text-slate-800 dark:text-slate-200">
+          &copy; 2026 <span data-bind="name">Justin Homeward</span> &bull; Media Design Specialist &amp; Creative Director
+        </p>
+        <p class="mt-1 font-mono">University of Maryland, College Park &bull; College Park Scholars: Media, Self, and Society &bull; Maryland Promise Scholar</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium transition-colors">
+          Back to Top &uarr;
+        </button>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- =========================================================
+       MODAL 1: INTERACTIVE POSTER & TRACKLIST EXPLORER
+       ========================================================= -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/15 shadow-2xl overflow-hidden">
+      <div id="modalHeroBar" class="p-5 sm:p-7 text-white relative shrink-0">
+        <button type="button" onclick="closeProjectModal()" aria-label="Close Tracklist Modal" class="absolute top-4 right-4 p-2 rounded-xl bg-black/30 hover:bg-black/50 text-white transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <p id="modalTagline" class="text-xs font-mono uppercase tracking-widest text-white/80"></p>
+        <h3 id="modalTitle" class="font-display font-extrabold text-2xl sm:text-4xl mt-1 pr-10"></h3>
+        <p id="modalSubtitle" class="text-sm text-white/90 mt-1.5 max-w-2xl"></p>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
+        <div class="p-4 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-neonPink font-semibold">Creative Direction &amp; Media Concept</p>
+          <p id="modalNotes" class="text-sm text-slate-700 dark:text-slate-300 mt-1 leading-relaxed"></p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p class="font-display font-bold text-lg">
+            Curated Tracklist <span id="modalTrackCount" class="text-xs font-mono text-neonPink ml-1"></span>
+          </p>
+          <div class="relative w-full sm:w-64">
+            <input
+              id="trackSearchInput"
+              type="text"
+              oninput="filterModalTracks()"
+              placeholder="Search artist or song..."
+              class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-neonPink"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </div>
+        </div>
+
+        <div id="modalTrackList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       MODAL 2: INTERACTIVE PRINTABLE RESUME MODAL
+       ========================================================= -->
+  <div id="resumeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-3xl max-h-[90vh] flex flex-col rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/15 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-white/10 flex items-center justify-between bg-slate-50 dark:bg-white/5 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-terpRed"></span>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider">Executive Resume Preview</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition-opacity">
+            Print / Save PDF
+          </button>
+          <button type="button" onclick="closeResumeModal()" aria-label="Close Resume" class="p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-white/10 transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="resumePrintable" class="p-6 sm:p-10 overflow-y-auto space-y-7 text-sm leading-relaxed">
+        <div class="border-b-2 border-slate-900 dark:border-white/20 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="font-display font-extrabold text-3xl" data-bind="name">Justin Homeward</h2>
+            <p class="text-slate-600 dark:text-slate-400 font-medium">Media Design Specialist &bull; Creative Director &amp; Visual Culture Architect &bull; Accounting Scholar</p>
+          </div>
+          <div class="sm:text-right font-mono text-xs text-slate-600 dark:text-slate-300 space-y-0.5">
+            <p data-bind="email">jhomewar@terpmail.umd.edu</p>
+            <p>@BEASSTT139 &bull; University of Maryland</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-terpRed mb-2">Education</h3>
+          <div class="flex flex-col sm:flex-row sm:justify-between font-semibold">
+            <span>University of Maryland, College Park</span>
+            <span class="font-mono text-xs text-slate-500">Undergraduate Student</span>
+          </div>
+          <p class="text-slate-600 dark:text-slate-300">
+            Bachelor of Science in <span data-bind="major">Accounting</span> | <span data-bind="collegeName">Robert H. Smith School of Business</span>
+          </p>
+          <p class="text-slate-600 dark:text-slate-300 mt-1">
+            <strong>Programs &amp; Scholarships:</strong> College Park Scholars (Media, Self, and Society) &bull; Maryland Promise Scholars Program
+          </p>
+          <p class="text-slate-600 dark:text-slate-300 mt-2">
+            <strong>High School Honors:</strong> 3.8 Unweighted / 4.3 Weighted GPA &bull; AP World History (All A&rsquo;s) &bull; Dual Enrollment: English 101 (A), English 102 (B), Communications 101 (A)
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-terpRed">Campus Programs, Leadership &amp; Athletics</h3>
+          <div>
+            <div class="flex flex-col sm:flex-row sm:justify-between font-semibold">
+              <span>Maryland Promise Scholars Program &mdash; Scholar Member</span>
+              <span class="font-mono text-xs text-slate-500">University of Maryland</span>
+            </div>
+            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-slate-600 dark:text-slate-300">
+              <li>Active participant in UMD&rsquo;s premier scholarship and mentoring community fostering academic excellence, leadership, and career readiness.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flex flex-col sm:flex-row sm:justify-between font-semibold">
+              <span>National Honor Society &mdash; Member &amp; Service Advocate</span>
+              <span class="font-mono text-xs text-slate-500">High School</span>
+            </div>
+            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-slate-600 dark:text-slate-300">
+              <li>Advocated for inclusive community service initiatives and helped coordinate school-wide blood drives to support local health needs.</li>
+              <li>Demonstrated academic excellence, integrity, and collaborative leadership across diverse student communities.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flex flex-col sm:flex-row sm:justify-between font-semibold">
+              <span>Varsity Soccer &amp; Lacrosse &mdash; Award-Winning Student-Athlete</span>
+              <span class="font-mono text-xs text-slate-500">Grades 9 &ndash; 11</span>
+            </div>
+            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-slate-600 dark:text-slate-300">
+              <li>Earned <strong>&ldquo;Goalkeeper of the Year&rdquo;</strong> in Soccer (10th &amp; 11th grade) and <strong>&ldquo;Defenseman of the Year&rdquo;</strong> in Lacrosse (9th grade).</li>
+              <li>Built composure under pressure, defensive communication, and daily discipline while balancing AP and dual-enrollment coursework.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-terpRed">Creative &amp; Media Experience</h3>
+          <div>
+            <div class="flex flex-col sm:flex-row sm:justify-between font-semibold">
+              <span>Media Design Specialist &amp; Soundtrack Architecture Director (@BEASSTT139)</span>
+              <span class="font-mono text-xs text-slate-500">2024 &ndash; Present</span>
+            </div>
+            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-slate-600 dark:text-slate-300">
+              <li>Conceptualize and design high-impact promotional flyers, soundtrack posters, and editorial music archives blending neon, retro-futurist, and luxury typography.</li>
+              <li>Curate multi-genre 35&ndash;50 track mixtapes spanning 2010s dance-pop, hip-hop, EDM, and Brazilian phonk with cohesive thematic pacing and visual worldbuilding.</li>
+              <li>Apply visual hierarchy, color theory, and digital branding principles to craft shareable cultural artifacts for online communities.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flex flex-col sm:flex-row sm:justify-between font-semibold">
+              <span>Media, Self, and Society Colloquium Scholar &mdash; Broadcast &amp; Visual Media</span>
+              <span class="font-mono text-xs text-slate-500">University of Maryland</span>
+            </div>
+            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-slate-600 dark:text-slate-300">
+              <li>Engage in interdisciplinary seminars and hands-on Tawes Hall media broadcast room sessions analyzing media literacy, digital culture, and emerging platforms.</li>
+              <li>Build and maintain an end-of-semester digital ePortfolio integrating academic writing, reflections, and creative design work.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-terpRed mb-2">Skills &amp; Strengths</h3>
+          <p class="text-slate-600 dark:text-slate-300">
+            <strong>Analytical &amp; Business:</strong> Accounting Foundations, Detail-Oriented Problem Solving, Time Management, Self-Directed Research &amp; Writing.<br />
+            <strong>Creative &amp; Visual:</strong> Media Design Direction, Poster &amp; Album Art Architecture, Typography &amp; Layout Design, Music Curation &amp; Sequencing, Web Portfolio Publishing.<br />
+            <strong>Interpersonal:</strong> Cross-Cultural Adaptability (Trinidad &amp; Tobago / U.S.), Team Leadership, Community Service Advocacy, Critical Thinking Under Pressure.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       MODAL 3: FULLSCREEN PHOTO LIGHTBOX VIEWER
+       ========================================================= -->
+  <div id="photoLightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-black/90 backdrop-blur-md">
+    <div class="relative max-w-3xl w-full flex flex-col items-center">
+      <button type="button" onclick="closePhotoLightbox()" aria-label="Close Fullscreen Photo" class="self-end mb-3 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-mono font-semibold flex items-center gap-1.5 transition-colors">
+        <span>Close Preview</span>
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <img id="lightboxImg" src="" alt="Enlarged campus photograph" class="max-h-[75vh] w-auto rounded-2xl border border-white/20 shadow-2xl object-contain" />
+      <div class="mt-4 text-center text-white">
+        <p id="lightboxTitle" class="font-display font-bold text-lg sm:text-xl"></p>
+        <p id="lightboxSub" class="text-xs font-mono text-slate-300 mt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-medium text-sm shadow-2xl flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-neonPink"></span>
+    <span id="toastMessage">Done!</span>
+  </div>
+
+
+  <!-- =========================================================
+       APPLICATION LOGIC & CURATED SOUNDTRACK DATA
+       ========================================================= -->
+  <script>
+    /**
+     * PORTFOLIO CONFIGURATION
+     */
+    const PORTFOLIO_CONFIG = {
+      name: 'Justin Homeward',
+      major: 'Accounting',
+      collegeName: 'Robert H. Smith School of Business',
+      collegeUrl: 'https://www.rhsmith.umd.edu/',
+      email: 'jhomewar@terpmail.umd.edu',
+      statementDate: 'December 13, 2026',
+      portraitUrl: './maryland-promise.jpg'
+    };
+
+    function detectCurrentGitHubRepo() {
+      try {
+        const host = window.location.hostname || '';
+        const parts = (window.location.pathname || '').split('/').filter(Boolean);
+        if (host.endsWith('.github.io')) {
+          const user = host.replace('.github.io', '');
+          const repo = parts.length > 0 ? parts[0] : host;
+          return user + '/' + repo;
+        }
+      } catch (e) {
+        // Fallback below
+      }
+      return 'howardjustin160-design/howardjustin160-design.github.io';
+    }
+
+    const GITHUB_REPO = detectCurrentGitHubRepo();
+    const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/' + GITHUB_REPO + '/main/';
+    const PROMISE_STUDIO_FALLBACK = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=85';
+    const TAWES_STUDIO_FALLBACK = 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1000&q=85';
+
+    let activeProjectId = null;
+
+    /**
+     * Smart Image Loader: tries local files, iPhone filenames, GitHub raw URLs,
+     * and clean studio photography fallback so images never break.
+     */
+    function attachSmartImage(imgId, candidates, onResolved) {
+      const img = document.getElementById(imgId);
+      if (!img || !candidates || candidates.length === 0) return;
+      let idx = 0;
+
+      img.onload = () => {
+        img.classList.remove('hidden');
+        if (typeof onResolved === 'function') {
+          onResolved(img.src, idx === candidates.length - 1);
+        }
+      };
+
+      img.onerror = () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          img.src = candidates[idx];
+        } else {
+          img.onerror = null;
+        }
+      };
+
+      img.src = candidates[0];
+    }
+
+    /**
+     * Silent GitHub Repository Auto-Discovery:
+     * Automatically detects any campus photos uploaded to your active repo
+     * (regardless of iOS/UUID filenames or new repo name) and displays them seamlessly.
+     */
+    async function discoverUploadedRepoPhotos() {
+      const reposToCheck = Array.from(new Set([
+        GITHUB_REPO,
+        'howardjustin160-design/howardjustin160-design.github.io',
+        'howardjustin160-design/eportfolio.remastered',
+        'howardjustin160-design/eportfolio'
+      ]));
+
+      for (const repo of reposToCheck) {
+        try {
+          const res = await fetch('https://api.github.com/repos/' + repo + '/contents');
+          if (!res.ok) continue;
+          const files = await res.json();
+          if (!Array.isArray(files)) continue;
+
+          const imageExts = /\.(jpe?g|png|webp|heic)$/i;
+          const images = files.filter((f) => f && f.type === 'file' && imageExts.test(f.name) && f.download_url);
+          if (images.length === 0) continue;
+
+          let tawesFile = images.find((f) => /tawes|broadcast|studio|3972|polo/i.test(f.name));
+          let promiseFile = images.find((f) => /promise|3765|portrait|jacket|varsity|umd|headshot/i.test(f.name));
+
+          // If uploaded with generic filenames (e.g. image0.jpeg / image1.jpeg), pair cleanly
+          if (!promiseFile) {
+            promiseFile = images.find((f) => f !== tawesFile) || images[0];
+          }
+          if (!tawesFile) {
+            tawesFile = images.find((f) => f !== promiseFile) || images[0];
+          }
+
+          if (promiseFile) {
+            const citation = document.getElementById('portraitCitation');
+            const applyPromise = (id) => {
+              const el = document.getElementById(id);
+              if (el && el.src.includes('unsplash.com')) {
+                el.src = promiseFile.download_url;
+                if (id === 'portraitImg' && citation) {
+                  citation.textContent = 'Personal campus portrait \u2014 Maryland Promise Scholars Program, University of Maryland.';
+                }
+              }
+            };
+            applyPromise('portraitImg');
+            applyPromise('photoPromise');
+          }
+
+          if (tawesFile) {
+            const tawesEl = document.getElementById('photoTawes');
+            if (tawesEl && tawesEl.src.includes('unsplash.com')) {
+              tawesEl.src = tawesFile.download_url;
+            }
+          }
+          break;
+        } catch (err) {
+          // Continue checking next repo candidate
+        }
+      }
+    }
+
+    /**
+     * JUSTIN HOMEWARD'S 5 ORIGINAL DESIGN & SOUNDTRACK PROJECTS
+     */
+    const PROJECTS = [
+      {
+        id: 'until-dawn',
+        category: 'gaming',
+        badge: 'PS5 CONCEPT \u2022 JAN 28, 2027',
+        title: 'UNTIL DAWN II',
+        subtitle: 'A Mixtape for the Good Times \u2014 40-Track Soundtrack Concept',
+        gradient: 'from-[#090F2C] via-[#261252] to-[#0B0D1F]',
+        accent: 'text-indigo-300',
+        border: 'border-indigo-400/30',
+        notes: 'Fuses survival-horror midnight atmosphere (lakeside dock, glowing moon, neon purple graffiti crown) with a nostalgic 2010s electro-pop and hip-hop festival tracklist, contrasting thriller visuals with high-energy anthems.',
+        tracks: [
+          '1. Blah Blah Blah (feat. 3OH!3) \u2014 Ke$ha',
+          '2. F*** Him He\u2019s A DJ \u2014 Ke$ha',
+          '3. Memories (feat. Kid Cudi) \u2014 David Guetta',
+          '4. Drop That Low (When I Dip) \u2014 Tujamo',
+          '5. Your Love Is My Drug \u2014 Ke$ha',
+          '6. Booty Wurk (feat. Joey Galaxy) \u2014 T-Pain',
+          '7. All Of The Lights \u2014 Kanye West',
+          '8. Beez In The Trap (feat. 2 Chainz) \u2014 Nicki Minaj',
+          '9. Party At A Rich Dude\u2019s House \u2014 Ke$ha',
+          '10. Woman (feat. The Dap-Kings Horns) \u2014 Ke$ha',
+          '11. Like That \u2014 Future, Metro Boomin',
+          '12. Blurred Lines (feat. T.I. & Pharrell) \u2014 Robin Thicke',
+          '13. S&M \u2014 Rihanna',
+          '14. What\u2019s My Name? (feat. Drake) \u2014 Rihanna',
+          '15. Hustlin\u2019 \u2014 Rick Ross',
+          '16. Kiss Me Thru The Phone (feat. Sammie) \u2014 Soulja Boy',
+          '17. Talk Dirty (feat. 2 Chainz) \u2014 Jason Derulo',
+          '18. Get Low (feat. Ying Yang Twins) \u2014 Lil Jon',
+          '19. Work B**ch \u2014 Britney Spears',
+          '20. Feeling Myself (feat. Beyonc\u00e9) \u2014 Nicki Minaj',
+          '21. Only (feat. Drake, Lil Wayne & Chris Brown) \u2014 Nicki Minaj',
+          '22. Truffle Butter (feat. Drake & Lil Wayne) \u2014 Nicki Minaj',
+          '23. Cannonball (Radio Edit) \u2014 Showtek & Justin Prime',
+          '24. TiK ToK (Tom Neville\u2019s Crunk & Med Mix) \u2014 Ke$ha',
+          '25. California Love (feat. Dr. Dre & Roger Troutman) \u2014 2Pac',
+          '26. Click \u2014 Tujamo',
+          '27. Booyah (feat. We Are Loud) [Radio Edit] \u2014 Showtek',
+          '28. Alejandro \u2014 Lady Gaga',
+          '29. Telephone (feat. Beyonc\u00e9) \u2014 Lady Gaga',
+          '30. Just Dance (feat. Colby O\u2019Donis) \u2014 Lady Gaga',
+          '31. LoveGame \u2014 Lady Gaga',
+          '32. Paparazzi \u2014 Lady Gaga',
+          '33. Crazy in Love (feat. JAY-Z) \u2014 Beyonc\u00e9',
+          '34. Get Up (Rattle) \u2014 Bingo Players',
+          '35. Laffy Taffy \u2014 D4L',
+          '36. Learn To Let Go \u2014 Ke$ha',
+          '37. Into You \u2014 Ariana Grande',
+          '38. Break Free (feat. Zedd) \u2014 Ariana Grande',
+          '39. Round of Applause (feat. Drake) \u2014 Waka Flocka Flame',
+          '40. I\u2019m Different \u2014 2 Chainz'
+        ]
+      },
+      {
+        id: 'gta-vi',
+        category: 'gaming',
+        badge: 'VICE SUNSET \u2022 49 TRACKS',
+        title: 'GTA VI MIXTAPE',
+        subtitle: 'Good Vibes \u2022 Big Dreams \u2022 Forever',
+        gradient: 'from-[#4A083E] via-[#9D174D] to-[#1D0B38]',
+        accent: 'text-pink-200',
+        border: 'border-pink-400/30',
+        notes: 'Inspired by Vice City neon culture, pairing a custom metallic license-plate emblem, crimson palm silhouettes, and a neon Ferris wheel with 49 iconic club, pop, and big-room EDM records.',
+        tracks: [
+          '1. Kesha \u2014 Delusional',
+          '2. Katy Perry \u2014 I Kissed a Girl',
+          '3. Nicki Minaj, JT & BIA \u2014 Super Freaky Girl (Queen Mix)',
+          '4. Sean Paul \u2014 No Lie (feat. Dua Lipa)',
+          '5. Dimitri Vegas, Martin Garrix & Like Mike \u2014 Tremor',
+          '6. Justin Bieber \u2014 Baby (My World 2.0)',
+          '7. Justin Bieber \u2014 Beauty and a Beat (feat. Nicki Minaj)',
+          '8. Flo Rida \u2014 My House',
+          '9. Dimitri Vegas & Like Mike \u2014 Opa (Tomorrowland 2018)',
+          '10. Nicki Minaj \u2014 Starships',
+          '11. Pitbull \u2014 Fireball (Globalization)',
+          '12. Bingo Players \u2014 When I Dip',
+          '13. Nicki Minaj \u2014 Moment 4 Life (Pink Friday)',
+          '14. Katy Perry \u2014 One of the Boys (15th Anniversary)',
+          '15. Nelly Furtado \u2014 Promiscuous (Loose)',
+          '16. Ariana Grande \u2014 Side to Side (Dangerous Woman)',
+          '17. Flo Rida \u2014 My House (Club Cut)',
+          '18. Flo Rida \u2014 I Cry',
+          '19. Flo Rida \u2014 Wild Ones (feat. Sia)',
+          '20. Ke$ha \u2014 Die Young',
+          '21. Katy Perry \u2014 E.T. (feat. Kanye West)',
+          '22. Katy Perry \u2014 Part of Me',
+          '23. Ke$ha \u2014 Only Love Can Save Us Now',
+          '24. Skrillex, Poo Bear, Saylah & Clarence \u2014 From Your Mind',
+          '25. Pitbull \u2014 Fireball (feat. John Ryan)',
+          '26. Ke$ha \u2014 Raising Hell (feat. Big Freedia)',
+          '27. Britney Spears \u2014 If U Seek Amy',
+          '28. Britney Spears \u2014 Oops!... I Did It Again',
+          '29. Sean Paul \u2014 No Lie (feat. Dua Lipa) [Extended]',
+          '30. Showtek \u2014 Slow Down',
+          '31. Usher \u2014 OMG (feat. will.i.am)',
+          '32. Usher \u2014 DJ Got Us Fallin\u2019 in Love',
+          '33. Ke$ha \u2014 Take It Off (Billboard Radio Mix)',
+          '34. LMFAO \u2014 Sorry for Party Rocking',
+          '35. Pitbull \u2014 International Love (feat. Chris Brown)',
+          '36. Pitbull \u2014 Give Me Everything (feat. Ne-Yo, Afrojack & Nayer)',
+          '37. Pitbull \u2014 Rain Over Me (feat. Marc Anthony)',
+          '38. Pitbull \u2014 Hey Baby (Drop It to the Floor) [feat. T-Pain]',
+          '39. Pitbull \u2014 The Anthem (feat. Lil Jon)',
+          '40. Petey Pablo \u2014 Freek-A-Leek',
+          '41. Galantis \u2014 Runaway (U & I)',
+          '42. Rick Ross \u2014 Aston Martin Music (feat. Drake & Chrisette Michele)',
+          '43. Nelly Furtado \u2014 Maneater',
+          '44. Gwen Stefani \u2014 The Sweet Escape (feat. Akon)',
+          '45. Tujamo & Taio Cruz \u2014 Booty Bounce (Radio Edit)',
+          '46. Tove Lo \u2014 Talking Body',
+          '47. Major Lazer \u2014 Pon De Floor (feat. Vybz Kartel)',
+          '48. DJ Funk \u2014 Booty Bounce',
+          '49. Britney Spears \u2014 Womanizer'
+        ]
+      },
+      {
+        id: 'florida-glam',
+        category: 'party',
+        badge: 'DESTINATION FLYER \u2022 38 TRACKS',
+        title: 'FLORIDA SUNKISSED GLAM',
+        subtitle: 'Pool Party \u2022 Beach Vibes \u2022 All Night',
+        gradient: 'from-[#7C2D12] via-[#BE185D] to-[#3B0764]',
+        accent: 'text-amber-200',
+        border: 'border-amber-400/30',
+        notes: 'Luxury beachfront event flyer combining diamond-encrusted chrome display lettering, glowing pink neon script, golden-hour yachts, and Pioneer/Bose sound-system cues into a summer soundtrack experience.',
+        tracks: [
+          '1. Kesha \u2014 DELUSIONAL',
+          '2. Katy Perry \u2014 I Kissed a Girl (One of the Boys)',
+          '3. Nicki Minaj, JT & BIA \u2014 Super Freaky Girl (Queen Mix)',
+          '4. Sean Paul \u2014 No Lie (feat. Dua Lipa)',
+          '5. Dimitri Vegas, Martin Garrix & Like Mike \u2014 Tremor',
+          '6. Justin Bieber \u2014 Baby',
+          '7. Justin Bieber \u2014 Beauty and a Beat (feat. Nicki Minaj)',
+          '8. Flo Rida \u2014 My House',
+          '9. Dimitri Vegas & Like Mike \u2014 Dopa (Tomorrowland 2018)',
+          '10. Nicki Minaj \u2014 Starships',
+          '11. Pitbull \u2014 Fireball',
+          '12. Bingo Players \u2014 When I Dip',
+          '13. Nicki Minaj \u2014 Moment 4 Life',
+          '14. Katy Perry \u2014 One of the Boys',
+          '15. Nelly Furtado \u2014 Promiscuous',
+          '16. Ariana Grande \u2014 Side To Side',
+          '17. Flo Rida \u2014 My House (Beach Edit)',
+          '18. Flo Rida \u2014 I Cry',
+          '19. Flo Rida \u2014 Wild Ones (feat. Sia)',
+          '20. Katy Perry \u2014 E.T. (feat. Kanye West)',
+          '21. Katy Perry \u2014 Part of Me',
+          '22. Kesha \u2014 Die Young',
+          '23. Kesha \u2014 Only Love Can Save Us Now',
+          '24. Dimitri Vegas, Martin Garrix & Like Mike \u2014 Tremor (Anthem)',
+          '25. Pitbull \u2014 Fireball (feat. John Ryan)',
+          '26. Kesha \u2014 Raising Hell (feat. Big Freedia)',
+          '27. Britney Spears \u2014 If U Seek Amy',
+          '28. Britney Spears \u2014 Oops!... I Did It Again',
+          '29. Sean Paul \u2014 No Lie (feat. Dua Lipa)',
+          '30. Showtek \u2014 Slow Down',
+          '31. Usher \u2014 OMG (feat. will.i.am)',
+          '32. Usher \u2014 DJ Got Us Fallin\u2019 In Love',
+          '33. Kesha \u2014 Take It Off (Billboard Radio Mix)',
+          '34. LMFAO \u2014 Sorry for Party Rocking',
+          '35. Pitbull \u2014 International Love (feat. Chris Brown)',
+          '36. Pitbull \u2014 Give Me Everything (feat. Ne-Yo, Afrojack & Nayer)',
+          '37. Pitbull \u2014 Rain Over Me (feat. Marc Anthony)',
+          '38. Petey Pablo \u2014 Freek-A-Leek'
+        ]
+      },
+      {
+        id: 'music-archive',
+        category: 'editorial',
+        badge: 'EDITORIAL ARCHIVE \u2022 OCT 27, 2026',
+        title: 'FULL MUSIC ARCHIVE',
+        subtitle: '@BEASSTT139 \u2014 Daily Rotation & Iconic Cuts (36 Tracks)',
+        gradient: 'from-[#180720] via-[#0B0B14] to-[#2B0835]',
+        accent: 'text-neonPink',
+        border: 'border-neonPink/35',
+        notes: 'Minimalist Swiss-style typographic grid structured into "On Today\u2019s Story" and "Also In Rotation" sections, featuring hot-pink index numerals, artist counts, and palm-horizon header art.',
+        tracks: [
+          '01. Levels \u2014 Avicii',
+          '02. Take Me Back (feat. Taio Cruz) \u2014 Tinchy Stryder',
+          '03. Blah Blah Blah (feat. 3OH!3) \u2014 Ke$ha',
+          '04. TiK ToK (Tom Neville\u2019s Crunk & Med Mix) \u2014 Ke$ha',
+          '05. Better Off Alone \u2014 Alice Deejay',
+          '06. Anaconda \u2014 Nicki Minaj',
+          '07. New Thang \u2014 Redfoo',
+          '08. The Time (Dirty Bit) \u2014 The Black Eyed Peas',
+          '09. Rattle \u2014 Bingo Players',
+          '10. I LIKE the NOISE \u2014 Sickmode',
+          '11. MOVE IT \u2014 Krowdexx & Kenai',
+          '12. Take It Off \u2014 Ke$ha',
+          '13. Pound the Alarm \u2014 Nicki Minaj',
+          '14. Womanizer \u2014 Britney Spears',
+          '15. Kill the Lights \u2014 Britney Spears',
+          '16. Booty Bounce (Radio Edit) \u2014 Tujamo & Taio Cruz',
+          '17. Blow \u2014 Ke$ha',
+          '18. Up Down (Do This All Day) [feat. B.o.B] \u2014 T-Pain',
+          '19. It\u2019s Everyday Bro (feat. Team 10) \u2014 Jake Paul',
+          '20. Power \u2014 Marshmello',
+          '21. Stars \u2014 Marshmello',
+          '22. Get Up (Rattle) [feat. Far East Movement] \u2014 Bingo Players',
+          '23. Blocks \u2014 Marshmello',
+          '24. TiK ToK (Untold Remix) \u2014 Kesha',
+          '25. FRIENDS \u2014 Marshmello & Anne-Marie',
+          '26. Pon de Floor \u2014 Major Lazer & Vybz Kartel',
+          '27. Poker Face \u2014 Lady Gaga',
+          '28. LoveGame \u2014 Lady Gaga',
+          '29. Just Dance \u2014 Lady Gaga',
+          '30. Paparazzi \u2014 Lady Gaga',
+          '31. Alejandro \u2014 Lady Gaga',
+          '32. Born This Way \u2014 Lady Gaga',
+          '33. Bad Romance \u2014 Lady Gaga',
+          '34. Telephone (feat. Beyonc\u00e9) \u2014 Lady Gaga',
+          '35. The Edge of Glory \u2014 Lady Gaga',
+          '36. California Love (feat. Dr. Dre) \u2014 Tupac'
+        ]
+      },
+      {
+        id: 'summer-vibes',
+        category: 'party',
+        badge: 'TEMPE, AZ \u2022 39 TRACKS',
+        title: 'SUMMER VIBES: TEMPE',
+        subtitle: 'Desert Sunset Waterfront & Brazilian Phonk Finale',
+        gradient: 'from-[#3B0764] via-[#9D174D] to-[#7C2D12]',
+        accent: 'text-rose-200',
+        border: 'border-rose-400/30',
+        notes: 'Combines jewel-toned serif typography over a magenta Tempe waterfront sunset with a seamless genre arc\u2014opening on 2010s pop throwbacks before closing with a 9-track Brazilian phonk / montagem finale.',
+        tracks: [
+          '1. Right Round (feat. Kesha) \u2014 Flo Rida',
+          '2. Super Freaky Girl (Gag City Version) \u2014 Nicki Minaj',
+          '3. Break Your Heart (feat. Ludacris) \u2014 Taio Cruz',
+          '4. Blow (Cirkut Remix) \u2014 Kesha',
+          '5. Clap Your Hands \u2014 Tujamo & Jord',
+          '6. PILLS, DRUGS AND MUSIC \u2014 Sickmode & Mutilator',
+          '7. Bouncer \u2014 Showtek & Ookay',
+          '8. International Love (feat. Chris Brown) \u2014 Pitbull',
+          '9. What U Gon\u2019 Do (feat. Lil Scrappy) \u2014 Lil Jon & The East Side Boyz',
+          '10. Riverside (Reloaded) \u2014 Tujamo & Sidney Samson',
+          '11. Teenage Dream (Kaskade Club Remix) \u2014 Katy Perry',
+          '12. Dynamite \u2014 Taio Cruz',
+          '13. Hangover (feat. Flo Rida) \u2014 Taio Cruz',
+          '14. In the Ayer (feat. Will.i.am) \u2014 Flo Rida',
+          '15. Booty Bounce (Radio Edit) \u2014 Tujamo',
+          '16. Shake It Off \u2014 Taylor Swift',
+          '17. Bang Bang \u2014 Jessie J, Ariana Grande & Nicki Minaj',
+          '18. Boom Boom Pow \u2014 Black Eyed Peas',
+          '19. Obsessed \u2014 Mariah Carey',
+          '20. Backstabber \u2014 Kesha',
+          '21. Baby Got Back \u2014 Sir Mix-A-Lot',
+          '22. Sugar (feat. Wynter) \u2014 Flo Rida',
+          '23. California Gurls (feat. Snoop Dogg) \u2014 Katy Perry',
+          '24. Voodoo (feat. Walshy Fire) \u2014 Carmineoni',
+          '25. Sexy Chick (feat. Akon) \u2014 David Guetta',
+          '26. Gimme More \u2014 Britney Spears',
+          '27. Whatcha Say \u2014 Jason Derulo',
+          '28. Last Friday Night (T.G.I.F.) \u2014 Katy Perry',
+          '29. Dark Horse (feat. Juicy J) \u2014 Katy Perry',
+          '30. Pursuit of Happiness (Extended Steve Aoki Remix) \u2014 Kid Cudi',
+          '31. MONTAGEM BAIL\u00c3O \u2014 Phonk Finale',
+          '32. MONTAGEM XONADA \u2014 MXZI, dj Samir & DJ Javi26',
+          '33. MONTAGEM ALQUIMIA \u2014 h6itam, n7san7os & Mc Menor',
+          '34. MONTAGEM BATCHI \u2014 MXZI & Rushex',
+          '35. MONTAGEM TOMADA \u2014 MXZI',
+          '36. MONTAGEM CORA\u00c7\u00c3O \u2014 Phonk Finale',
+          '37. MONTAGEM LADR\u00c3O \u2014 ATLXS, MXZI & Itamar Mc',
+          '38. Party Funk \u2014 Young Madz & MC Zudo Bola',
+          '39. ACELERADA \u2014 sma$her & MXZI'
+        ]
+      }
+    ];
+
+    /**
+     * Build ordered image candidate lists (Local Repo -> GitHub Raw -> Studio Visual)
+     */
+    function getPromisePhotoCandidates() {
+      return [
+        './maryland-promise.jpg',
+        './maryland-promise.jpeg',
+        './maryland-promise.JPG',
+        './maryland-promise.JPEG',
+        './maryland-promise.png',
+        './IMG_3765.jpeg',
+        './IMG_3765.jpg',
+        './IMG_3765.JPEG',
+        './IMG_3765.JPG',
+        './IMG_3765.png',
+        './IMG_3765.heic',
+        './IMG_3765.HEIC',
+        GITHUB_RAW_BASE + 'maryland-promise.jpg',
+        GITHUB_RAW_BASE + 'maryland-promise.jpeg',
+        GITHUB_RAW_BASE + 'IMG_3765.jpeg',
+        GITHUB_RAW_BASE + 'IMG_3765.JPG',
+        GITHUB_RAW_BASE + 'IMG_3765.heic',
+        PROMISE_STUDIO_FALLBACK
+      ];
+    }
+
+    function getTawesPhotoCandidates() {
+      return [
+        './tawes-broadcast.jpg',
+        './tawes-broadcast.jpeg',
+        './tawes-broadcast.JPG',
+        './tawes-broadcast.JPEG',
+        './tawes-broadcast.png',
+        './IMG_3972.jpeg',
+        './IMG_3972.jpg',
+        './IMG_3972.JPEG',
+        './IMG_3972.JPG',
+        './IMG_3972.png',
+        './IMG_3972.heic',
+        './IMG_3972.HEIC',
+        GITHUB_RAW_BASE + 'tawes-broadcast.jpg',
+        GITHUB_RAW_BASE + 'tawes-broadcast.jpeg',
+        GITHUB_RAW_BASE + 'IMG_3972.jpeg',
+        GITHUB_RAW_BASE + 'IMG_3972.JPG',
+        GITHUB_RAW_BASE + 'IMG_3972.heic',
+        TAWES_STUDIO_FALLBACK
+      ];
+    }
+
+    /**
+     * Bind PORTFOLIO_CONFIG values into all DOM slots and compute live word counts.
+     */
+    function applyConfig() {
+      document.querySelectorAll('[data-bind]').forEach((el) => {
+        const key = el.getAttribute('data-bind');
+        if (PORTFOLIO_CONFIG[key]) {
+          el.textContent = PORTFOLIO_CONFIG[key];
+        }
+      });
+
+      document.querySelectorAll('[data-bind-href]').forEach((el) => {
+        const key = el.getAttribute('data-bind-href');
+        if (PORTFOLIO_CONFIG[key]) {
+          el.setAttribute('href', PORTFOLIO_CONFIG[key]);
+        }
+      });
+
+      document.querySelectorAll('[data-bind-mailto]').forEach((el) => {
+        const key = el.getAttribute('data-bind-mailto');
+        if (PORTFOLIO_CONFIG[key]) {
+          el.setAttribute('href', 'mailto:' + PORTFOLIO_CONFIG[key]);
+        }
+      });
+
+      // Home portrait loader
+      const citation = document.getElementById('portraitCitation');
+      attachSmartImage('portraitImg', getPromisePhotoCandidates(), (resolvedSrc, isFallback) => {
+        if (!citation) return;
+        if (isFallback || resolvedSrc.includes('unsplash.com')) {
+          citation.textContent = 'Editorial studio visual \u2014 Unsplash (Royalty-Free License).';
+        } else {
+          citation.textContent = 'Personal campus portrait \u2014 Maryland Promise Scholars Program, University of Maryland.';
+        }
+      });
+
+      // Live word counters
+      const statementEl = document.getElementById('statementBody');
+      const badgeEl = document.getElementById('wordCountBadge');
+      if (statementEl && badgeEl) {
+        const words = statementEl.innerText.trim().split(/\s+/).filter(Boolean).length;
+        badgeEl.textContent = words + ' words';
+      }
+
+      const reflEl = document.getElementById('reflectionEssayBody');
+      const reflBadgeTop = document.getElementById('reflectionWordBadge');
+      const reflBadgeInline = document.getElementById('reflectionWordCountInline');
+      if (reflEl) {
+        const rWords = reflEl.innerText.trim().split(/\s+/).filter(Boolean).length;
+        if (reflBadgeTop) reflBadgeTop.textContent = rWords + ' words';
+        if (reflBadgeInline) reflBadgeInline.textContent = rWords + ' words';
+      }
+    }
+
+    /**
+     * Load Campus Reflection Photos with multi-filename & GitHub auto-detection
+     */
+    function initReflectionPhotos() {
+      attachSmartImage('photoTawes', getTawesPhotoCandidates());
+      attachSmartImage('photoPromise', getPromisePhotoCandidates());
+      discoverUploadedRepoPhotos();
+    }
+
+    /**
+     * Multi-page view switcher with active navigation styling and URL hash support
+     */
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-section').forEach((sec) => {
+        sec.classList.add('hidden');
+        sec.classList.remove('animate-reveal');
+      });
+      const target = document.getElementById('page-' + pageId);
+      if (target) {
+        target.classList.remove('hidden');
+        void target.offsetWidth;
+        target.classList.add('animate-reveal');
+      }
+
+      // Desktop active styles
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-nav') === pageId;
+        btn.className = isActive
+          ? 'nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all bg-white dark:bg-white/15 text-slate-900 dark:text-white shadow-sm'
+          : 'nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+      });
+
+      // Mobile active styles
+      document.querySelectorAll('[data-nav-mobile]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-nav-mobile') === pageId;
+        btn.className = isActive
+          ? 'w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-neonPink/15 text-neonPink border border-neonPink/30'
+          : 'w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5';
+      });
+
+      try {
+        if (history.replaceState) {
+          history.replaceState(null, '', '#' + pageId);
+        }
+      } catch (e) {
+        // Ignore history restrictions in sandboxed previews
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Mobile navigation toggle
+     */
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobileMenu');
+      if (!menu) return;
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    /**
+     * Light / Dark mode toggle with localStorage persistence
+     */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      try {
+        localStorage.setItem('jh_theme', isDark ? 'dark' : 'light');
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    /**
+     * Render Designs & Mixtapes Studio grid with optional category filter
+     */
+    function renderStudioGrid(filter) {
+      const grid = document.getElementById('studioGrid');
+      if (!grid) return;
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-filter') === filter;
+        btn.className = active
+          ? 'filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all bg-neonPink text-white shadow-glowPink'
+          : 'filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:border-neonPink/40';
+      });
+
+      const items = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+
+      grid.innerHTML = items.map((proj) => {
+        const previewTracks = proj.tracks.slice(0, 4).map((t) =>
+          '<li class="truncate text-xs font-mono text-white/80">' + escapeHtml(t) + '</li>'
+        ).join('');
+
+        return `
+          <article onclick="openProjectModal('${proj.id}')" class="cursor-pointer group rounded-3xl overflow-hidden bg-gradient-to-br ${proj.gradient} border ${proj.border} text-white shadow-xl hover:-translate-y-1.5 transition-all flex flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[11px] font-mono ${proj.accent} mb-4">
+                <span>${escapeHtml(proj.badge)}</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/10 border border-white/15">${proj.tracks.length} SONGS</span>
+              </div>
+
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-tight">
+                ${escapeHtml(proj.title)}
+              </h3>
+              <p class="text-xs font-mono text-white/75 mt-1.5">${escapeHtml(proj.subtitle)}</p>
+
+              <p class="text-sm text-white/85 mt-4 leading-relaxed">
+                ${escapeHtml(proj.notes)}
+              </p>
+
+              <div class="mt-5 p-3.5 rounded-2xl bg-black/35 border border-white/10 space-y-1.5">
+                <p class="text-[10px] font-mono uppercase tracking-widest text-white/60 mb-1">Tracklist Preview</p>
+                <ul class="space-y-1">${previewTracks}</ul>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-semibold ${proj.accent}">
+              <span>Open Full Searchable Tracklist</span>
+              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterStudio(category) {
+      renderStudioGrid(category);
+    }
+
+    /**
+     * Open Project Tracklist Modal
+     */
+    function openProjectModal(projectId) {
+      const proj = PROJECTS.find((p) => p.id === projectId);
+      if (!proj) return;
+      activeProjectId = projectId;
+
+      const heroBar = document.getElementById('modalHeroBar');
+      heroBar.className = 'p-5 sm:p-7 text-white relative shrink-0 bg-gradient-to-br ' + proj.gradient;
+
+      document.getElementById('modalTagline').textContent = proj.badge;
+      document.getElementById('modalTitle').textContent = proj.title;
+      document.getElementById('modalSubtitle').textContent = proj.subtitle;
+      document.getElementById('modalNotes').textContent = proj.notes;
+
+      const searchInput = document.getElementById('trackSearchInput');
+      if (searchInput) searchInput.value = '';
+
+      renderModalTracks(proj.tracks);
+
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function renderModalTracks(trackList) {
+      const container = document.getElementById('modalTrackList');
+      const countEl = document.getElementById('modalTrackCount');
+      if (!container) return;
+
+      if (countEl) {
+        countEl.textContent = '(' + trackList.length + ' shown)';
+      }
+
+      if (trackList.length === 0) {
+        container.innerHTML = '<p class="col-span-full text-sm text-slate-500 dark:text-slate-400 py-6 text-center">No matching tracks found.</p>';
+        return;
+      }
+
+      container.innerHTML = trackList.map((track) => `
+        <div class="px-3.5 py-2.5 rounded-xl bg-slate-100/90 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200">
+          ${escapeHtml(track)}
+        </div>
+      `).join('');
+    }
+
+    function filterModalTracks() {
+      const proj = PROJECTS.find((p) => p.id === activeProjectId);
+      if (!proj) return;
+      const q = (document.getElementById('trackSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = q ? proj.tracks.filter((t) => t.toLowerCase().includes(q)) : proj.tracks;
+      renderModalTracks(filtered);
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    /**
+     * Resume Modal Controls
+     */
+    function openResumeModal() {
+      const modal = document.getElementById('resumeModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeResumeModal() {
+      const modal = document.getElementById('resumeModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    /**
+     * Fullscreen Photo Lightbox Controls
+     */
+    function openPhotoLightbox(sourceImgId, title, subtitle) {
+      const srcEl = document.getElementById(sourceImgId);
+      const lightbox = document.getElementById('photoLightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      if (!srcEl || !lightbox || !lbImg) return;
+
+      lbImg.src = srcEl.currentSrc || srcEl.src;
+      document.getElementById('lightboxTitle').textContent = title || '';
+      document.getElementById('lightboxSub').textContent = subtitle || '';
+
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closePhotoLightbox() {
+      const lightbox = document.getElementById('photoLightbox');
+      if (!lightbox) return;
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    /**
+     * Copy email to clipboard with toast feedback and iframe-safe fallback
+     */
+    function copyEmail() {
+      const email = PORTFOLIO_CONFIG.email;
+      const fallbackCopy = () => {
+        const temp = document.createElement('textarea');
+        temp.value = email;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'absolute';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied ' + email);
+        } catch (err) {
+          showToast('Email: ' + email);
+        }
+        document.body.removeChild(temp);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email)
+          .then(() => showToast('Copied ' + email))
+          .catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    /**
+     * Non-intrusive toast feedback
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastMessage');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    /**
+     * Safe HTML escaping for dynamic text
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Close modals on backdrop click or Escape key
+     */
+    ['projectModal', 'resumeModal', 'photoLightbox'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', (e) => {
+          if (e.target === el) {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+          }
+        });
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeResumeModal();
+        closePhotoLightbox();
+      }
+    });
+
+    /**
+     * Initialize Application on Load
+     */
+    function initPortfolio() {
+      try {
+        const savedTheme = localStorage.getItem('jh_theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+
+      applyConfig();
+      initReflectionPhotos();
+      renderStudioGrid('all');
+
+      const hash = (window.location.hash || '').replace('#', '');
+      const validPages = ['home', 'reflection', 'second', 'studio'];
+      switchPage(validPages.includes(hash) ? hash : 'home');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPortfolio);
+    } else {
+      initPortfolio();
+    }
+  </script>
+</body>
+</html>
